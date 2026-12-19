@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vendor Bank-Change Check — The Buyer's Edge</title>
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:2rem auto;padding:0 1rem;line-height:1.55;color:#1a1a1a}h1{line-height:1.2}fieldset{margin:1rem 0}label{display:block;margin:.5rem 0}.out{border:2px solid #333;padding:1rem;margin:1rem 0}small{color:#555}</style></head>
+<body>
+<h1>Vendor Bank-Change Check</h1>
+<p><small>From The Buyer's Edge. Last updated December 19, 2026. Free, no signup, nothing you enter leaves this page.</small></p>
+<p>A supplier asks you to change where you send their money. That request is where payment-diversion fraud lands: the FBI's Internet Crime Complaint Center counted 24,768 business email compromise complaints and about $3.05 billion in reported losses in its 2025 report, and fake vendor bank changes are a standard form of it. The defense is not spotting a fake email. It is a short set of checks that work even when the request looks completely normal. Run them here, in order, before the vendor record changes.</p>
+<p>Small businesses often have one person receiving the request, updating the record, and releasing payment, which is exactly the setup this fraud needs. Medium-sized businesses have more hands, and the same checks give those hands a shared rule instead of a judgment call. The first two checks are hard gates. If either one is not done, the answer is stop, whatever the other answers are.</p>
+<form id="f">
+<fieldset><legend>The six checks</legend>
+<label><input type="checkbox" id="callback"> Callback to a phone number already on file before this request arrived — never a number from the request itself</label>
+<label><input type="checkbox" id="knownContact"> A contact you have dealt with before confirmed the new details out loud — you asked, you did not read the details to them</label>
+<label><input type="checkbox" id="holderMatch"> The account holder name matches the vendor legal name on file</label>
+<label><input type="checkbox" id="secondApprover"> A second person, different from the verifier, approved the change</label>
+<label><input type="checkbox" id="firstPaymentHold"> The first payment to the new details will be held, or sent as a small test the vendor confirms by phone before the next payment</label>
+<label><input type="checkbox" id="logged"> The change is logged: who asked, when, how it was verified, and who approved</label>
+</fieldset>
+<fieldset><legend>Red flags in this request (check any that are present)</legend>
+<label><input type="checkbox" class="flag" value="urgency"> Pressure to pay today or keep the change confidential</label>
+<label><input type="checkbox" class="flag" value="newCountry"> New bank, new country, or an account name that looks personal</label>
+<label><input type="checkbox" class="flag" value="channel"> The request arrived attached to, or just ahead of, an open invoice</label>
+</fieldset>
+<button type="button" id="go">Check</button>
+</form>
+<div class="out" id="out" aria-live="polite">Answer the checks above and press Check.</div>
+<h2>Worked example</h2>
+<p>A regular steel supplier emails new ACH details on a Tuesday, with an invoice due Friday. The buyer calls the number in the vendor file from last year, not the number in the email. The contact he knows reads the new account details to him and they match the email. The account holder is the supplier's legal name. A second person approves the change, it is logged, and the Friday payment is held until the supplier confirms receipt by phone. That is all six checks, no red flags: ready. Change one fact — the callback used the number printed in the request email — and the verdict is stop, because that call may have reached whoever sent the request.</p>
+<h2>Questions</h2>
+<p><strong>Does a clean result prove the change is legitimate?</strong> No. It proves the verification steps were done. A compromised vendor mailbox can still produce a plausible request, which is why the callback uses a number you already had and the first payment is confirmed.</p>
+<p><strong>What if the vendor says the change is urgent?</strong> Urgency is one of the red flags above. The standing rule that protects staff is simple: no one gets in trouble for delaying a payment to verify it.</p>
+<p><strong>Does this tool store or send anything?</strong> No. There is no signup, no upload, and no network call in the checking logic. Close the page and the answers are gone.</p>
+<p><small>This page is a planning aid, not professional, legal, or financial advice. It does not verify any bank account and does not guarantee that a change is legitimate or that a payment is safe.</small></p>
+<script src="core.js"></script>
+<script>
+document.getElementById('go').addEventListener('click',function(){
+  var a={}; ['callback','knownContact','holderMatch','secondApprover','firstPaymentHold','logged'].forEach(function(id){a[id]=document.getElementById(id).checked;});
+  a.redFlags=Array.from(document.querySelectorAll('.flag:checked')).map(function(e){return e.value;});
+  var r=window.BankChangeCheck.evaluate(a);
+  document.getElementById('out').innerHTML='<strong>'+r.verdict+'</strong> — '+r.headline+'<br><small>'+r.done+' of '+r.total+' checks done.</small>';
+});
+</script>
+</body></html>
